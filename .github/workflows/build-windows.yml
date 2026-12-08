@@ -1,0 +1,46 @@
+name: build-windows
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", architecture: x64 }
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Tests
+        run: python -m pytest
+        env: { QT_QPA_PLATFORM: offscreen }
+      - name: PyInstaller
+        run: python -m PyInstaller packaging/windows/B-LumaForge.spec --noconfirm
+      - name: Frozen self-test
+        shell: pwsh
+        run: |
+          Start-Process dist/B-LumaForge/B-LumaForge.exe -ArgumentList "--self-test","$env:RUNNER_TEMP\selftest.json" -Wait
+          Get-Content "$env:RUNNER_TEMP\selftest.json"
+          if (-not ((Get-Content "$env:RUNNER_TEMP\selftest.json" | ConvertFrom-Json).ok)) { throw "self-test failed" }
+      - name: Portable ZIP
+        shell: pwsh
+        run: Compress-Archive -Path dist/B-LumaForge -DestinationPath dist/B-LumaForge-portable.zip
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Installer
+        shell: pwsh
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" packaging/windows/installer/B-LumaForge.iss'
+      - name: Silent install + self-test + uninstall
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem dist/installer/*.exe).FullName
+          Start-Process $setup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/DIR=$env:RUNNER_TEMP\bl-install" -Wait
+          Start-Process "$env:RUNNER_TEMP\bl-install\B-LumaForge.exe" -ArgumentList "--self-test","$env:RUNNER_TEMP\inst.json" -Wait
+          if (-not ((Get-Content "$env:RUNNER_TEMP\inst.json" | ConvertFrom-Json).ok)) { throw "installed self-test failed" }
+          Start-Process "$env:RUNNER_TEMP\bl-install\unins000.exe" -ArgumentList "/VERYSILENT" -Wait
+      - uses: actions/upload-artifact@v4
+        with:
+          name: B-LumaForge-windows
+          path: |
+            dist/B-LumaForge-portable.zip
+            dist/installer/*.exe

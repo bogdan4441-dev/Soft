@@ -1,0 +1,23 @@
+{
+  "version": "1.1",
+  "canonicalIntermediate": "FixtureIR 3.2-G",
+  "policy": {"directConsoleToConsoleConversion": false, "sourceValidationRequired": true, "silentDataLossAllowed": false, "roundtripRequiredForVerified": true, "originalSourceImmutable": true},
+  "statusLegend": {
+    "VERIFIED": "Round-trip and conformance evidence exists (CONV-007). Not granted to any console adapter.",
+    "EXPERIMENTAL": "Implemented and round-trip tested on a documented subset; coverage incomplete, losses reported.",
+    "IMPORT_ONLY": "Import implemented, export not available.",
+    "EXPORT_ONLY": "Export implemented, import not available.",
+    "PLANNED": "Format is documented; adapter not implemented yet.",
+    "RESEARCH_REQUIRED": "Format is undocumented or proprietary; no adapter until specification/legal basis is established."
+  },
+  "adapters": [
+    {"format": "FIXTUREIR", "label": "FixtureIR JSON", "import": "VERIFIED", "export": "VERIFIED", "priority": "P0", "notes": "Canonical model. JSON serialization round-trips and validates against schemas/fixtureir.v3.2-G.schema.json."},
+    {"format": "GDTF", "label": "GDTF 1.2", "import": "EXPERIMENTAL", "export": "EXPERIMENTAL", "priority": "P0", "notes": "Subset: metadata, attributes, wheels/slots, geometry, DMX modes/channels/functions/sets, breaks, 8-32 bit offsets, RDM (FTRDM). Relations, other protocols, media/models, emitters, gamuts, DMX profiles are reported as losses. Needs the official conformance suite for VERIFIED."},
+    {"format": "GRANDMA3_XML", "label": "grandMA3 XML", "import": "PLANNED", "export": "PLANNED", "priority": "P2", "notes": "Documented by MA Lighting; adapter not started. grandMA3 imports GDTF natively meanwhile."},
+    {"format": "AVOLITES_D4", "label": "Avolites D4", "import": "PLANNED", "export": "PLANNED", "priority": "P2", "notes": "Personality Builder / library documented; no adapter yet."},
+    {"format": "CHAMSYS_HED", "label": "ChamSys HED", "import": "PLANNED", "export": "PLANNED", "priority": "P2", "notes": "Head Editor documented; no adapter yet."},
+    {"format": "HOG_LIBRARY_ARCHIVE", "label": "Hog fixture library", "import": "RESEARCH_REQUIRED", "export": "RESEARCH_REQUIRED", "priority": "P3", "notes": "Archive structure not publicly specified; extension must be content-detected."},
+    {"format": "EOS_PROFILE", "label": "ETC Eos", "import": "RESEARCH_REQUIRED", "export": "RESEARCH_REQUIRED", "priority": "P3", "notes": "Eos imports GDTF; native profile format needs research."},
+    {"format": "ONYX_FIXTURE_LIBRARY", "label": "ONYX fixture library", "import": "RESEARCH_REQUIRED", "export": "RESEARCH_REQUIRED", "priority": "P3", "notes": "Format not publicly specified; extension must be content-detected."}
+  ]
+}

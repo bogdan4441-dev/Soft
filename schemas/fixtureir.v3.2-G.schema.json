@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fixtureir.dev/schema/fixtureir.v3.2-G.schema.json",
+  "title": "FixtureIR 3.2-G (B-LumaForge structural schema)",
+  "description": "Structural contract for the FixtureIR document. modeCount is intentionally NOT a property: it is always derived from variants[].modes[].",
+  "type": "object",
+  "required": ["schemaVersion", "metadata", "definitions", "physicalModel", "runtimeModel", "variants", "protocols", "conversion"],
+  "properties": {
+    "schemaVersion": {"const": "3.2-G"},
+    "modeCount": false,
+    "metadata": {"type": "object", "required": ["manufacturer", "model", "sourceFormat"],
+      "properties": {"manufacturer": {"type": "string"}, "model": {"type": "string"}, "sourceFormat": {"type": "string"}, "modeCount": false}},
+    "definitions": {"type": "object", "required": ["activationGroups", "featureGroups", "features", "attributes"],
+      "properties": {"attributes": {"type": "array", "items": {"type": "object", "required": ["id", "name"]}}}},
+    "physicalModel": {"type": "object", "required": ["geometries", "physicalWheels"],
+      "properties": {
+        "geometries": {"type": "array", "items": {"type": "object", "required": ["id", "name", "type"]}},
+        "physicalWheels": {"type": "array", "items": {"type": "object", "required": ["id", "name", "slots"]}}}},
+    "runtimeModel": {"type": "object", "required": ["logicalChannels", "channelFunctions", "channelSets"],
+      "properties": {"channelFunctions": {"type": "array", "items": {"type": "object",
+        "required": ["id", "attributeRef", "dmxFrom", "dmxTo", "resolution"],
+        "properties": {"dmxFrom": {"type": "integer", "minimum": 0}, "dmxTo": {"type": "integer", "minimum": 0}}}}}},
+    "variants": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "name", "modes"],
+      "properties": {"modes": {"type": "array", "items": {"type": "object", "required": ["id", "name", "channels", "footprint"],
+        "properties": {"footprint": {"type": "integer", "minimum": 0},
+          "channels": {"type": "array", "items": {"type": "object", "required": ["id", "resolution", "offset", "dmxBreak", "logicalChannelIds"],
+            "properties": {"resolution": {"type": "string", "pattern": "^(VIRTUAL|BIT_[0-9]+)$"},
+                           "offset": {"type": "array", "items": {"type": "integer"}}}}}}}}}}},
+    "protocols": {"type": "object"},
+    "provenance": {"type": "object", "properties": {"sources": {"type": "array", "items": {"type": "object", "required": ["format", "fileName", "sha256", "importedAt"]}}}},
+    "conversion": {"type": "object", "required": ["warnings", "resources"]}
+  }
+}

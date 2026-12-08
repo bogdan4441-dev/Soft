@@ -1,0 +1,20 @@
+name: validate-registries
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install jsonschema
+      - name: Validate registries against schemas
+        run: |
+          python - <<'PY'
+          import json, jsonschema
+          pairs = [("registries/console-source-registry.v1.json","schemas/console-source-registry.v1.schema.json"),
+                   ("registries/conversion-adapter-registry.v1.json","schemas/conversion-adapter-registry.v1.schema.json")]
+          for d, s in pairs:
+              jsonschema.validate(json.load(open(d, encoding="utf-8")), json.load(open(s, encoding="utf-8")))
+              print("ok", d)
+          PY

@@ -1,0 +1,443 @@
+{
+  "$schemaVersion": "1.0",
+  "registryId": "blumaforge-console-source-registry",
+  "description": "Authoritative source registry for fixture profile ingestion, expert RAG and exporter validation.",
+  "trustPolicy": {
+    "AUTHORITATIVE": 1.0,
+    "VERIFIED_OFFICIAL_LIBRARY": 0.95,
+    "COMMUNITY": 0.6,
+    "UNKNOWN": 0.0
+  },
+  "sources": [
+    {
+      "sourceId": "gdtf-fixture-type-spec",
+      "vendor": "GDTF",
+      "platform": "GDTF 1.2",
+      "title": "Fixture Type Node",
+      "sourceType": "OFFICIAL_SPECIFICATION",
+      "topic": "FIXTURE_SCHEMA",
+      "url": "https://www.gdtf.eu/gdtf/file-spec/fixture-type-node/index.html",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "gdtf_spec"
+      ],
+      "supportedArtifacts": [
+        {
+          "kind": "FIXTURE_PROFILE",
+          "format": "GDTF",
+          "extension": ".gdtf"
+        }
+      ],
+      "capabilities": [
+        "ATTRIBUTE_DEFINITIONS",
+        "WHEELS",
+        "PHYSICAL_DESCRIPTIONS",
+        "MODELS",
+        "GEOMETRIES",
+        "DMX_MODES",
+        "REVISIONS",
+        "PROTOCOLS"
+      ]
+    },
+    {
+      "sourceId": "gdtf-builder",
+      "vendor": "GDTF",
+      "platform": "GDTF Builder",
+      "title": "GDTF Builder",
+      "sourceType": "OFFICIAL_DOCUMENTATION",
+      "topic": "FIXTURE_CREATION",
+      "url": "https://gdtf-share.com/help/users/gdtf_builder/",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "gdtf_spec",
+        "gdtf_builder"
+      ],
+      "capabilities": [
+        "CREATE_FIXTURE",
+        "MODIFY_FIXTURE"
+      ]
+    },
+    {
+      "sourceId": "ma3-fixture-export",
+      "vendor": "MA Lighting",
+      "platform": "grandMA3",
+      "title": "Export Fixture Types",
+      "sourceType": "OFFICIAL_DOCUMENTATION",
+      "topic": "FIXTURE_EXPORT",
+      "url": "https://help.malighting.com/grandMA3/2.5/HTML/ft_export.html",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "ma3_docs"
+      ],
+      "supportedArtifacts": [
+        {
+          "kind": "FIXTURE_PROFILE",
+          "format": "GRANDMA3_XML",
+          "extension": ".xml",
+          "fileNamePattern": "manufacturer@name.xml"
+        },
+        {
+          "kind": "FIXTURE_PROFILE",
+          "format": "GDTF",
+          "extension": ".gdtf",
+          "fileNamePattern": "manufacturer@name.gdtf"
+        }
+      ],
+      "capabilities": [
+        "EXPORT_GRANDMA3_FIXTURE",
+        "EXPORT_GDTF"
+      ]
+    },
+    {
+      "sourceId": "ma3-gdtf-import",
+      "vendor": "MA Lighting",
+      "platform": "grandMA3",
+      "title": "Import GDTF",
+      "sourceType": "OFFICIAL_DOCUMENTATION",
+      "topic": "FIXTURE_IMPORT",
+      "url": "https://help.malighting.com/grandMA3/2.0/HTML/ft_import_gdtf.html",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "ma3_docs",
+        "gdtf_spec"
+      ],
+      "supportedArtifacts": [
+        {
+          "kind": "FIXTURE_PROFILE",
+          "format": "GDTF",
+          "extension": ".gdtf",
+          "container": "ZIP"
+        }
+      ],
+      "capabilities": [
+        "IMPORT_GDTF"
+      ]
+    },
+    {
+      "sourceId": "ma2-fixture-anatomy",
+      "vendor": "MA Lighting",
+      "platform": "grandMA2",
+      "title": "Anatomy of a Fixture Type",
+      "sourceType": "OFFICIAL_DOCUMENTATION",
+      "topic": "FIXTURE_MODEL",
+      "url": "https://help.malighting.com/grandMA2/en/help/key_adv_fixture_anatomy.html",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "ma2_docs"
+      ],
+      "capabilities": [
+        "MODULES",
+        "INSTANCES",
+        "ATTRIBUTES",
+        "DMX_CHANNEL_MAPPING",
+        "WHEELS"
+      ],
+      "supportedArtifacts": [],
+      "notes": [
+        "Do not infer a standalone fixture-profile file extension from this source."
+      ]
+    },
+    {
+      "sourceId": "avolites-personality-library",
+      "vendor": "Avolites",
+      "platform": "Titan / Diamond 4",
+      "title": "Avolites Personality Library",
+      "sourceType": "OFFICIAL_LIBRARY",
+      "topic": "FIXTURE_LIBRARY",
+      "url": "https://personalities.avolites.com/",
+      "trustTier": "VERIFIED_OFFICIAL_LIBRARY",
+      "ragCollections": [
+        "avolites_examples"
+      ],
+      "supportedArtifacts": [
+        {
+          "kind": "FIXTURE_PROFILE",
+          "format": "AVOLITES_D4",
+          "extension": ".d4"
+        }
+      ],
+      "capabilities": [
+        "DOWNLOAD_PERSONALITY"
+      ]
+    },
+    {
+      "sourceId": "avolites-personality-builder",
+      "vendor": "Avolites",
+      "platform": "Personality Builder",
+      "title": "Personality Builder",
+      "sourceType": "OFFICIAL_DOCUMENTATION",
+      "topic": "FIXTURE_CREATION",
+      "url": "https://www.avolites.com/support/personality-builder/",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "avolites_docs"
+      ],
+      "capabilities": [
+        "PERSONALITY_BUILDER",
+        "QUICK_START_DOCUMENTATION"
+      ]
+    },
+    {
+      "sourceId": "chamsys-fixture-files",
+      "vendor": "ChamSys",
+      "platform": "QuickQ / MagicQ",
+      "title": "File Management",
+      "sourceType": "OFFICIAL_DOCUMENTATION",
+      "topic": "FIXTURE_FILES",
+      "url": "https://docs.chamsys.co.uk/quickq/8.0/file-management/filemanagement.html",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "chamsys_docs"
+      ],
+      "supportedArtifacts": [
+        {
+          "kind": "FIXTURE_PROFILE",
+          "format": "CHAMSYS_HEAD",
+          "extension": ".hed"
+        },
+        {
+          "kind": "FIXTURE_LIBRARY",
+          "format": "CHAMSYS_HEAD_LIBRARY",
+          "fileName": "heads.all"
+        },
+        {
+          "kind": "SHOW_FILE",
+          "format": "CHAMSYS_SHOW",
+          "extension": ".shw"
+        },
+        {
+          "kind": "SHOW_AUXILIARY",
+          "format": "CHAMSYS_EXTRA_SHOW_DATA",
+          "extension": ".xhw"
+        }
+      ],
+      "capabilities": [
+        "INSTALL_SINGLE_FIXTURE",
+        "INSTALL_FIXTURE_LIBRARY"
+      ]
+    },
+    {
+      "sourceId": "chamsys-head-editor",
+      "vendor": "ChamSys",
+      "platform": "MagicQ",
+      "title": "Head Editor",
+      "sourceType": "OFFICIAL_DOCUMENTATION",
+      "topic": "FIXTURE_CREATION",
+      "url": "https://secure.chamsys.co.uk/docs/magicq/1.9.8.x/manual/head_editor.html",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "chamsys_docs"
+      ],
+      "capabilities": [
+        "GENERAL",
+        "CHANNELS",
+        "RANGES",
+        "PALETTES",
+        "OTHER_FIXTURE_DATA"
+      ]
+    },
+    {
+      "sourceId": "hog-fixture-builder",
+      "vendor": "ETC / High End Systems",
+      "platform": "Hog 4",
+      "title": "Build Fixture Types using Fixture Builder",
+      "sourceType": "OFFICIAL_DOCUMENTATION",
+      "topic": "FIXTURE_CREATION",
+      "url": "https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-fixturelib_builder.htm",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "hog_docs"
+      ],
+      "capabilities": [
+        "CREATE_FIXTURE_TYPE",
+        "COPY_EXISTING_FIXTURE_TYPE",
+        "EDIT_FIXTURE_TYPE",
+        "EXPORT_FIXTURE_TYPE"
+      ]
+    },
+    {
+      "sourceId": "hog-custom-fixture-export",
+      "vendor": "ETC / High End Systems",
+      "platform": "Hog 4",
+      "title": "Export a custom fixture in Hog 4 OS",
+      "sourceType": "OFFICIAL_DOCUMENTATION",
+      "topic": "FIXTURE_EXPORT",
+      "url": "https://support.etcconnect.com/HES/Consoles/Hog_4/Software_and_Programming/Export_a_custom_fixture_in_Hog_4_OS",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "hog_docs"
+      ],
+      "supportedArtifacts": [
+        {
+          "kind": "FIXTURE_LIBRARY_ARCHIVE",
+          "format": "HOG_LIBRARY_ARCHIVE",
+          "extension": null,
+          "extensionVerification": "REQUIRED"
+        }
+      ],
+      "capabilities": [
+        "EXPORT_LIBRARY"
+      ]
+    },
+    {
+      "sourceId": "hog-patch-xml",
+      "vendor": "ETC / High End Systems",
+      "platform": "Hog 4",
+      "title": "Importing/Exporting Fixture and Patch Data",
+      "sourceType": "OFFICIAL_DOCUMENTATION",
+      "topic": "PATCH_EXCHANGE",
+      "url": "https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-fixture_patch__import_export.htm",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "hog_docs"
+      ],
+      "supportedArtifacts": [
+        {
+          "kind": "FIXTURE_PATCH_DATA",
+          "format": "HOG_PATCH_XML",
+          "extension": ".xml"
+        }
+      ],
+      "capabilities": [
+        "EXPORT_PATCH_XML",
+        "IMPORT_PATCH_XML"
+      ],
+      "notes": [
+        "Patch XML must not be treated as a complete standalone fixture-library definition."
+      ]
+    },
+    {
+      "sourceId": "eos-gdtf-import",
+      "vendor": "ETC",
+      "platform": "Eos Family",
+      "title": "General Device Type Format (GDTF) Fixture Import for Eos Family",
+      "sourceType": "OFFICIAL_DOCUMENTATION",
+      "topic": "FIXTURE_IMPORT",
+      "url": "https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/GDTF",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "eos_docs",
+        "gdtf_spec"
+      ],
+      "supportedArtifacts": [
+        {
+          "kind": "FIXTURE_PROFILE",
+          "format": "GDTF",
+          "extension": ".gdtf"
+        }
+      ],
+      "capabilities": [
+        "IMPORT_GDTF"
+      ],
+      "knownLimitations": [
+        "MULTI_CELL_FIXTURE_CREATION",
+        "EOS_MEDIA_LAMP_CONTROLS",
+        "MEDIA_IMPORT",
+        "COLOR_CALIBRATION_IMPORT",
+        "FIXTURE_MODEL_IMPORT",
+        "VIRTUAL_MODE_PARAMETER_CREATION"
+      ]
+    },
+    {
+      "sourceId": "eos-show-import",
+      "vendor": "ETC",
+      "platform": "Eos Family",
+      "title": "Importing Show Data",
+      "sourceType": "OFFICIAL_DOCUMENTATION",
+      "topic": "SHOW_DATA_IMPORT",
+      "url": "https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/05_Show_Files/Importing_Show_Data.htm",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "eos_docs"
+      ],
+      "supportedArtifacts": [
+        {
+          "kind": "SHOW_DATA",
+          "format": "USITT_ASCII",
+          "extension": ".asc"
+        },
+        {
+          "kind": "SHOW_DATA",
+          "format": "CSV",
+          "extension": ".csv"
+        },
+        {
+          "kind": "PIXEL_MAP",
+          "format": "EOS_PIXELMAP_CSV",
+          "extension": ".csv"
+        }
+      ],
+      "capabilities": [
+        "IMPORT_USITT_ASCII",
+        "IMPORT_CSV_SHOW_DATA",
+        "IMPORT_CSV_PIXELMAP"
+      ]
+    },
+    {
+      "sourceId": "onyx-fixture-library",
+      "vendor": "Obsidian Control Systems",
+      "platform": "ONYX",
+      "title": "Fixture Library",
+      "sourceType": "OFFICIAL_LIBRARY",
+      "topic": "FIXTURE_LIBRARY",
+      "url": "https://support.obsidiancontrol.com/Content/Support/Fixture_Library.htm",
+      "trustTier": "VERIFIED_OFFICIAL_LIBRARY",
+      "ragCollections": [
+        "onyx_docs"
+      ],
+      "supportedArtifacts": [
+        {
+          "kind": "FIXTURE_LIBRARY",
+          "format": "ONYX_FIXTURE_LIBRARY",
+          "extension": null,
+          "extensionVerification": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "sourceId": "onyx-fixture-library-editor",
+      "vendor": "Obsidian Control Systems",
+      "platform": "ONYX",
+      "title": "Fixture Library Editor",
+      "sourceType": "OFFICIAL_DOCUMENTATION",
+      "topic": "FIXTURE_CREATION",
+      "url": "https://support.obsidiancontrol.com/Content/Onyx_Manual/Patch/Fixture_Library_Editor.htm",
+      "trustTier": "AUTHORITATIVE",
+      "ragCollections": [
+        "onyx_docs"
+      ],
+      "capabilities": [
+        "CREATE_FIXTURE",
+        "MODIFY_FIXTURE",
+        "CREATE_WHEELS",
+        "CREATE_CHANNELS",
+        "DEFINE_SLOT_DMX_RANGES"
+      ]
+    }
+  ],
+  "adapterPolicy": {
+    "extensionOnlyDetectionAllowed": false,
+    "requireContentSignatureForAmbiguousFormats": true,
+    "ambiguousExtensions": [
+      ".xml",
+      ".csv",
+      ".zip"
+    ],
+    "detectors": [
+      "MIME_TYPE",
+      "FILE_SIGNATURE",
+      "ROOT_ELEMENT",
+      "XML_NAMESPACE",
+      "ARCHIVE_CONTENTS",
+      "STRUCTURE_SIGNATURE"
+    ],
+    "unknownFormatAction": "QUARANTINE"
+  },
+  "ragPolicy": {
+    "preferAuthoritativeSources": true,
+    "allowCommunityFallback": true,
+    "communityClaimsRequireIndependentVerification": true,
+    "consoleExpertMustPreferMatchingPlatformSources": true,
+    "crossPlatformEvidenceAllowedForSemanticComparison": true
+  }
+}

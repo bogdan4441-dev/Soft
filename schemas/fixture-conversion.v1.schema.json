@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fixtureir.dev/schema/fixture-conversion.v1.schema.json",
+  "title": "B-LumaForge Fixture Conversion Session v1",
+  "type": "object",
+  "required": ["conversionId", "source", "target", "fixtureIrVersion", "status", "compatibility", "mappings", "issues"],
+  "additionalProperties": false,
+  "properties": {
+    "conversionId": {"type":"string","pattern":"^conv-[A-Za-z0-9._:-]+$"},
+    "source": {"$ref":"#/$defs/endpoint"},
+    "target": {"$ref":"#/$defs/endpoint"},
+    "fixtureIrVersion": {"type":"string","minLength":1},
+    "status": {"enum":["IMPORTED","SOURCE_INVALID","MAPPING_REQUIRED","READY","CONVERTING","COMPLETED","COMPLETED_WITH_WARNINGS","ROUNDTRIP_VERIFIED","FAILED","REJECTED"]},
+    "compatibility": {"$ref":"#/$defs/compatibility"},
+    "mappings": {"type":"array","items":{"$ref":"#/$defs/mapping"}},
+    "issues": {"type":"array","items":{"$ref":"#/$defs/issue"}},
+    "roundtrip": {"$ref":"#/$defs/roundtrip"},
+    "audit": {"type":"array","items":{"$ref":"#/$defs/audit"}}
+  },
+  "$defs": {
+    "digest": {
+      "type":"object","required":["algorithm","value"],"additionalProperties":false,
+      "properties":{"algorithm":{"enum":["SHA256","SHA512","BLAKE3"]},"value":{"type":"string","minLength":1}}
+    },
+    "endpoint": {
+      "type":"object","required":["format"],"additionalProperties":false,
+      "properties":{
+        "format":{"enum":["FIXTUREIR","GDTF","GRANDMA3_XML","AVOLITES_D4","CHAMSYS_HED","CHAMSYS_HEAD_LIBRARY","HOG_LIBRARY_ARCHIVE","EOS_PROFILE","ONYX_FIXTURE_LIBRARY"]},
+        "fileName":{"type":"string","minLength":1},
+        "digest":{"$ref":"#/$defs/digest"},
+        "adapterVersion":{"type":"string","minLength":1}
+      }
+    },
+    "compatibility": {
+      "type":"object","required":["score","features"],"additionalProperties":false,
+      "properties":{
+        "score":{"type":"number","minimum":0,"maximum":1},
+        "features":{"type":"array","items":{"$ref":"#/$defs/featureCompatibility"}}
+      }
+    },
+    "featureCompatibility": {
+      "type":"object","required":["path","status"],"additionalProperties":false,
+      "properties":{
+        "path":{"type":"string","minLength":1},
+        "status":{"enum":["FULL","MAPPED","SYNTHESIZED","DEGRADED","UNSUPPORTED"]},
+        "reason":{"type":"string"}
+      }
+    },
+    "mapping": {
+      "type":"object","required":["mappingId","sourcePath","targetPath","decision","status"],"additionalProperties":false,
+      "properties":{
+        "mappingId":{"type":"string","minLength":1},
+        "sourcePath":{"type":"string","minLength":1},
+        "targetPath":{"type":"string","minLength":1},
+        "decision":{"enum":["DIRECT","CANONICAL","SYNTHESIZED","MANUAL_MAPPING","DROPPED"]},
+        "status":{"enum":["FULL","MAPPED","SYNTHESIZED","DEGRADED","UNSUPPORTED"]},
+        "approvedBy":{"type":"string"},
+        "reason":{"type":"string"}
+      }
+    },
+    "issue": {
+      "type":"object","required":["code","severity","message"],"additionalProperties":false,
+      "properties":{
+        "code":{"type":"string","pattern":"^CONV-[A-Z0-9-]+$"},
+        "severity":{"enum":["INFO","LOW","MEDIUM","HIGH","BLOCKING"]},
+        "path":{"type":"string"},
+        "message":{"type":"string","minLength":1}
+      }
+    },
+    "roundtrip": {
+      "type":"object","required":["status","semanticFidelity"],"additionalProperties":false,
+      "properties":{
+        "status":{"enum":["NOT_RUN","PASS","WARNING","FAIL"]},
+        "semanticFidelity":{"type":"number","minimum":0,"maximum":1},
+        "differences":{"type":"integer","minimum":0}
+      }
+    },
+    "audit": {
+      "type":"object","required":["action","timestamp"],"additionalProperties":false,
+      "properties":{"action":{"type":"string","minLength":1},"timestamp":{"type":"string","format":"date-time"},"actor":{"type":"string"}}
+    }
+  }
+}

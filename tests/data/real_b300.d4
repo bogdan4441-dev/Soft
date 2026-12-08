@@ -1,0 +1,322 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Fixture Name="B300" ShortName="B300" Company="Free Color" Version="1">
+  <Copyright Notice="© Avolites Ltd. 2026" />
+  <Thumbnail>ffa71ff5-3fee-4205-b0f9-423218464e9a</Thumbnail>
+  <History Date="06-10-25" Author="Nic Morris" Comment="Created (very poor documentation.  littered with range conflicts.  made best guess)" Version="0" />
+  <History Date="28-10-26" Author="Nic Morris" Comment="Updated in line with latest documentation (significantly different.  adds 16 channel mode)" Version="1" />
+  <Manual Filename="" Summary="" />
+  <AtlaBase TypeID="ff22d1d1-57b3-4fb5-993b-db4d0272b95b" />
+  <Control>
+    <Attribute ID="Pan" Name="Pan" Description="" Group="P" Size="2">
+      <Locate Locate="1:50" PowerOn="1:50" />
+      <Function ID="1" Name="Pan" Display="'%.2f%%',0.00~100.00" Dmx="0~65535" />
+    </Attribute>
+    <Attribute ID="Tilt" Name="Tilt" Description="" Group="P" Size="2">
+      <Locate Locate="1:50" PowerOn="1:50" />
+      <Function ID="1" Name="Tilt" Display="'%.2f%%',0.00~100.00" Dmx="0~65535" />
+    </Attribute>
+    <Attribute ID="PT_Speed" Name="P/T Speed" Description="" Group="S">
+      <Locate Locate="1:100" PowerOn="1:100" />
+      <Function ID="1" Name="Speed" Display="'%.1f%%',0.0~100.0" Dmx="255~0" />
+    </Attribute>
+    <Attribute ID="Shutter" Name="Shutter" Description="" Group="I">
+      <Locate Locate="2" PowerOn="2" />
+      <Function ID="1" Name="Closed" Display="'Closed'" Dmx="0~0" />
+      <Function ID="2" Name="Open" Display="'Open'" Dmx="255~255" />
+      <Function ID="3" Name="Strobe %" Display="'Strobe %.1f%%',0.0~100.0" Dmx="4~127" />
+      <Function ID="4" Name="Rnd Strobe" Display="'Rnd Strobe %.1f%%',0.0~100.0" Dmx="132~251" />
+    </Attribute>
+    <Attribute ID="Dimmer" Name="Dimmer" Description="" Group="I">
+      <Locate Locate="1:100" PowerOn="1:0" />
+      <Function ID="1" Name="Dimmer" Display="'%.1f%%',0.0~100.0" Dmx="0~255" />
+    </Attribute>
+    <Attribute ID="Colour1Func" Name="Colour Func" Description="" Group="C" Size="0">
+      <Locate Locate="1" PowerOn="1" Highlight="1" Lowlight="1" />
+      <Function ID="1" Name="Fixed" Display="'Fixed'" Dmx="0~0" Update="Colour1" Colour="0,0,0" />
+      <Function ID="2" Name="Split Gel" Display="'Split Gel'" Dmx="0~0" Update="Colour1" Colour="0,0,0" />
+      <Function ID="3" Name="Scroll" Display="'Scroll'" Dmx="0~0" Update="Colour1" Colour="0,0,0" />
+      <Function ID="4" Name="Raw DMX" Display="'Raw DMX'" Dmx="0~0" Update="Colour1" Colour="0,0,0" />
+    </Attribute>
+    <Attribute ID="Colour1" Name="Colour" Description="" Group="C">
+      <Locate Locate="1" PowerOn="1" Highlight="3" Lowlight="4" />
+      <Condition Name="Fixed" ID="1,2,3,4,5,6,7,8,9,10" If="'Colour1Func'==1" />
+      <Condition Name="Split" ID="11,12,13,14,15,16,17,18,19,20" If="'Colour1Func'==2" />
+      <Condition Name="Scroll" ID="21,22,23,24" If="'Colour1Func'==3" />
+      <Else ID="25" />
+      <Function ID="1" Name="Open" Display="'Open'" Dmx="0~0" WheelPosition="0" Colour="255,255,255" />
+      <Function ID="2" Name="Red" Display="'Red'" Dmx="12~17" WheelPosition="1" Colour="255,0,0" />
+      <Function ID="3" Name="Yellow" Display="'Yellow'" Dmx="24~29" WheelPosition="2" Colour="255,255,0" />
+      <Function ID="4" Name="Blue" Display="'Blue'" Dmx="36~41" WheelPosition="3" Colour="0,0,255" />
+      <Function ID="5" Name="Green" Display="'Green'" Dmx="48~53" WheelPosition="4" Colour="0,255,0" />
+      <Function ID="6" Name="Plum Red" Display="'Plum Red'" Dmx="60~65" WheelPosition="5" Colour="200,0,50" />
+      <Function ID="7" Name="Light Blue" Display="'Light Blue'" Dmx="72~77" WheelPosition="6" Colour="100,150,255" />
+      <Function ID="8" Name="Orange" Display="'Orange'" Dmx="84~89" WheelPosition="7" Colour="255,150,0" />
+      <Function ID="9" Name="Yellowish Green" Display="'Yellowish Green'" Dmx="96~101" WheelPosition="8" Colour="175,200,0" />
+      <Function ID="10" Name="Pink" Display="'Pink'" Dmx="108~113" WheelPosition="9" Colour="255,150,200" />
+      <Function ID="11" Name="Op/ Rd" Display="'Op/ Rd'" Dmx="6~11" WheelPosition="0" Colour="255,255,255" />
+      <Function ID="12" Name="Rd/ Yel" Display="'Rd/ Yel'" Dmx="18~23" WheelPosition="1" Colour="255,0,0" />
+      <Function ID="13" Name="Yel/ Blu" Display="'Yel/ Blu'" Dmx="30~35" WheelPosition="2" Colour="255,255,0" />
+      <Function ID="14" Name="Blu/ Grn" Display="'Blu/ Grn'" Dmx="42~47" WheelPosition="3" Colour="0,0,255" />
+      <Function ID="15" Name="Grn/ P Rd" Display="'Grn/ P Rd'" Dmx="54~59" WheelPosition="4" Colour="0,255,0" />
+      <Function ID="16" Name="P Rd/ L Blu" Display="'P Rd/ L Blu'" Dmx="66~71" WheelPosition="5" Colour="200,0,50" />
+      <Function ID="17" Name="L Blu/ Org" Display="'L Blu/ Org'" Dmx="78~83" WheelPosition="6" Colour="100,150,255" />
+      <Function ID="18" Name="Org/ Y Grn" Display="'Org/ Y Grn'" Dmx="90~95" WheelPosition="7" Colour="255,150,0" />
+      <Function ID="19" Name="Y Grn/ Pk" Display="'Y Grn/ Pk'" Dmx="102~107" WheelPosition="8" Colour="175,200,0" />
+      <Function ID="20" Name="Pk/ Op" Display="'Pk/ Op'" Dmx="114~119" WheelPosition="9" Colour="255,150,200" />
+      <Function ID="21" Name="No Scroll" Display="'No Scroll'" Dmx="0~0" Colour="0,0,0" />
+      <Function ID="22" Name="Scroll CW" Display="'Scroll CW %.f%%',100~0" Dmx="191~128" Colour="0,0,0" />
+      <Function ID="23" Name="No Scroll" Display="'No Scroll'" Dmx="0~0" Colour="0,0,0" />
+      <Function ID="24" Name="Scroll CCW" Display="'Scroll CCW %.f%%',0~100" Dmx="192~255" Colour="0,0,0" />
+      <Function ID="25" Name="Raw DMX" Display="'Raw DMX %.f',0~255" Dmx="0~255" Colour="0,0,0" />
+    </Attribute>
+    <Attribute ID="Gobo1Func" Name="Gobo 1 Func" Description="" Group="G" Size="0">
+      <Locate Locate="1" PowerOn="1" />
+      <Function ID="1" Name="Fixed" Display="'Fixed'" Dmx="0~0" Update="Gobo1" />
+      <Function ID="2" Name="Scroll" Display="'Scroll'" Dmx="0~0" Update="Gobo1" />
+      <Function ID="3" Name="Raw DMX" Display="'Raw DMX'" Dmx="0~0" Update="Gobo1" />
+    </Attribute>
+    <Attribute ID="Gobo1" Name="Gobo 1" Description="" Group="G">
+      <Locate Locate="1" PowerOn="1" />
+      <Condition Name="Fixed" ID="1,2,3,4,5,6" If="'Gobo1Func'==1" />
+      <Condition Name="Scroll" ID="7,8,9,10" If="'Gobo1Func'==2" />
+      <Else ID="11" />
+      <Function ID="1" Name="Open" Display="'Open'" Dmx="0~0" />
+      <Function ID="2" Name="Gobo 1" Display="'Gobo 1'" Dmx="9~17" />
+      <Function ID="3" Name="Gobo 2" Display="'Gobo 2'" Dmx="18~26" />
+      <Function ID="4" Name="Gobo 3" Display="'Gobo 3'" Dmx="27~35" />
+      <Function ID="5" Name="Gobo 4" Display="'Gobo 4'" Dmx="36~44" />
+      <Function ID="6" Name="Gobo 5" Display="'Gobo 5'" Dmx="45~62" />
+      <Function ID="7" Name="No Scroll" Display="'No Scroll'" Dmx="0~0" />
+      <Function ID="8" Name="Scroll CW" Display="'Scroll CW %.f%%',100~0" Dmx="127~63" />
+      <Function ID="9" Name="No Scroll" Display="'No Scroll'" Dmx="0~0" />
+      <Function ID="10" Name="Scroll CCW" Display="'Scroll CCW %.f%%',0~100" Dmx="192~128" />
+      <Function ID="11" Name="Raw DMX" Display="'Raw DMX %.f',0~255" Dmx="0~255" />
+    </Attribute>
+    <Attribute ID="Gobo2Func" Name="Gobo 2 Func" Description="" Group="G" Size="0">
+      <Locate Locate="1" PowerOn="1" />
+      <Function ID="1" Name="Fixed Index" Display="'Fixed Index'" Dmx="0~0" Update="Gobo2, Gobo2Rot" />
+      <Function ID="2" Name="Fixed Spin" Display="'Fixed Spin'" Dmx="0~0" Update="Gobo2, Gobo2Rot" />
+      <Function ID="3" Name="Shake Index" Display="'Shake Index'" Dmx="0~0" Update="Gobo2, Gobo2Rot" />
+      <Function ID="4" Name="Shake Spin" Display="'Shake Spin'" Dmx="0~0" Update="Gobo2, Gobo2Rot" />
+      <Function ID="5" Name="Scroll Index" Display="'Scroll Index'" Dmx="0~0" Update="Gobo2, Gobo2Rot" />
+      <Function ID="6" Name="Scroll Spin" Display="'Scroll Spin'" Dmx="0~0" Update="Gobo2, Gobo2Rot" />
+      <Function ID="7" Name="Raw DMX" Display="'Raw DMX'" Dmx="0~0" Update="Gobo2, Gobo2Rot" />
+    </Attribute>
+    <Attribute ID="Gobo2" Name="Gobo 2" Description="" Group="G">
+      <Locate Locate="1" PowerOn="1" />
+      <Condition Name="Fixed" ID="1,2,3,4,5,6,7,8" If="'Gobo2Func'==1||'Gobo2Func'==2" />
+      <Condition Name="Shake" ID="9,10,11,12,13,14,15,16" If="'Gobo2Func'==3||'Gobo2Func'==4" />
+      <Condition Name="Scroll" ID="17,18,19,20" If="'Gobo2Func'==5||'Gobo2Func'==6" />
+      <Else ID="21" />
+      <Function ID="1" Name="Open" Display="'Open'" Dmx="0~0" WheelPosition="0" />
+      <Function ID="2" Name="Gobo 1" Display="'Gobo 1'" Dmx="5~9" WheelPosition="1" />
+      <Function ID="3" Name="Gobo 2" Display="'Gobo 2'" Dmx="10~14" WheelPosition="2" />
+      <Function ID="4" Name="Gobo 3" Display="'Gobo 3'" Dmx="15~19" WheelPosition="3" />
+      <Function ID="5" Name="Gobo 4" Display="'Gobo 4'" Dmx="20~24" WheelPosition="4" />
+      <Function ID="6" Name="Gobo 5" Display="'Gobo 5'" Dmx="25~29" WheelPosition="5" />
+      <Function ID="7" Name="Gobo 6" Display="'Gobo 6'" Dmx="30~34" WheelPosition="6" />
+      <Function ID="8" Name="Gobo 7" Display="'Gobo 7'" Dmx="35~39" WheelPosition="7" />
+      <Function ID="9" Name="Open" Display="'Open'" Dmx="0~0" WheelPosition="0" />
+      <Function ID="10" Name="Gobo 1 Shake" Display="'Gobo 1 Shake %.f%%',0~100" Dmx="55~69" WheelPosition="1" />
+      <Function ID="11" Name="Gobo 2 Shake" Display="'Gobo 2 Shake %.f%%',0~100" Dmx="70~84" WheelPosition="2" />
+      <Function ID="12" Name="Gobo 3 Shake" Display="'Gobo 3 Shake %.f%%',0~100" Dmx="85~99" WheelPosition="3" />
+      <Function ID="13" Name="Gobo 4 Shake" Display="'Gobo 4 Shake %.f%%',0~100" Dmx="100~114" WheelPosition="4" />
+      <Function ID="14" Name="Gobo 5 Shake" Display="'Gobo 5 Shake %.f%%',0~100" Dmx="115~129" WheelPosition="5" />
+      <Function ID="15" Name="Gobo 6 Shake" Display="'Gobo 6 Shake %.f%%',0~100" Dmx="130~144" WheelPosition="6" />
+      <Function ID="16" Name="Gobo 7 Shake" Display="'Gobo 7 Shake %.f%%',0~100" Dmx="145~159" WheelPosition="7" />
+      <Function ID="17" Name="No Scroll" Display="'No Scroll'" Dmx="0~0" />
+      <Function ID="18" Name="Scroll CW" Display="'Scroll CW %.f%%',100~0" Dmx="255~208" />
+      <Function ID="19" Name="No Scroll" Display="'No Scroll'" Dmx="0~0" />
+      <Function ID="20" Name="Scroll CCW" Display="'Scroll CCW %.f%%',0~100" Dmx="207~160" />
+      <Function ID="21" Name="Raw DMX" Display="'Raw DMX %.f',0~255" Dmx="0~255" />
+    </Attribute>
+    <Attribute ID="Gobo2Rot" Name="Gobo 2 Rot" Description="" Group="G">
+      <Locate Locate="1:0" PowerOn="1:0" />
+      <Condition Name="Index" ID="1" If="'Gobo2Func'==1||'Gobo2Func'==3||'Gobo2Func'==5" />
+      <Condition Name="Spin" ID="2,3,4,5" If="'Gobo2Func'==2||'Gobo2Func'==4||'Gobo2Func'==6" />
+      <Else ID="6" />
+      <Function ID="1" Name="Index" Display="'%.1f%%',0.0~100.0" Dmx="0~127" WheelPosition="0" />
+      <Function ID="2" Name="No Spin" Display="'No Spin'" Dmx="0~0" />
+      <Function ID="3" Name="Spin CW" Display="'Spin CW %.f%%',100~0" Dmx="255~192" />
+      <Function ID="4" Name="No Spin" Display="'No Spin'" Dmx="0~0" WheelPosition="0" />
+      <Function ID="5" Name="Spin CCW" Display="'Spin CCW %.f%%',0~100" Dmx="191~128" />
+      <Function ID="6" Name="Raw DMX" Display="'Raw DMX %.f',0~255" Dmx="0~255" />
+    </Attribute>
+    <Attribute ID="Focus" Name="Focus" Description="" Group="B">
+      <Locate Locate="1:50" PowerOn="1:50" />
+      <Function ID="1" Name="Focus" Display="'%.1f%%',0.0~100.0" Dmx="0~255" />
+    </Attribute>
+    <Attribute ID="Zoom" Name="Zoom" Description="" Group="B">
+      <Locate Locate="1:50" PowerOn="1:50" />
+      <Function ID="1" Name="Zoom" Display="'%.1f%%',0.0~100.0" Dmx="0~255" />
+    </Attribute>
+    <Attribute ID="Prism" Name="Prism" Description="" Group="E">
+      <Locate Locate="1" PowerOn="1" />
+      <Function ID="1" Name="Open" Display="'Open'" Dmx="0~0" />
+      <Function ID="2" Name="Prism" Display="'Prism'" Dmx="255~255" />
+    </Attribute>
+    <Attribute ID="Prism_Rot" Name="Prism Rot" Description="" Group="E">
+      <Locate Locate="1:0" PowerOn="1:0" />
+      <Function ID="1" Name="Index" Display="'Index %.1f%%',0.0~100.0" Dmx="0~127" />
+      <Function ID="2" Name="Spin CW" Display="'Spin CW %.f%%',100~0" Dmx="213~171" />
+      <Function ID="3" Name="Spin CCW" Display="'Spin CCW %.f%%',0~100" Dmx="191~128" />
+      <Function ID="4" Name="Bounce" Display="'Bounce %.f%%',0~100" Dmx="214~255" />
+    </Attribute>
+    <Attribute ID="Frost" Name="Frost" Description="" Group="B">
+      <Locate Locate="1" PowerOn="1" />
+      <Function ID="1" Name="Open" Display="'Open'" Dmx="0~0" />
+      <Function ID="2" Name="Frost" Display="'Frost'" Dmx="255~255" />
+    </Attribute>
+    <Attribute ID="Zoom_Macro" Name="Zoom Macro" Description="" Group="E">
+      <Locate Locate="1" PowerOn="1" />
+      <Function ID="1" Name="No Effect" Display="'No Effect'" Dmx="0~0" />
+      <Function ID="2" Name="Speed" Display="'Speed %.f%%',0~100" Dmx="10~6" />
+      <Function ID="3" Name="Raw DMX" Display="'Raw DMX %.f',0~255" Dmx="0~255" />
+    </Attribute>
+    <Attribute ID="P/T_Macro" Name="P/T Macro" Description="" Group="E">
+      <Locate Locate="1" PowerOn="1" />
+      <Function ID="1" Name="No Macro" Display="'No Macro'" Dmx="0~0" />
+      <Function ID="2" Name="Pan" Display="'Pan'" Dmx="64~127" />
+      <Function ID="3" Name="Tilt" Display="'Tilt'" Dmx="128~191" />
+      <Function ID="4" Name="P/T" Display="'P/T'" Dmx="192~255" />
+    </Attribute>
+    <Attribute ID="Control" Name="Control" Description="" Group="S">
+      <Locate Locate="1:100" PowerOn="1:100" />
+      <Function ID="1" Name="Fan Speed" Display="'Fan Speed %.1f%%',0.0~100.0" Dmx="251~0" />
+      <Function ID="2" Name="Reset" Display="'Reset'" Dmx="252~255" />
+    </Attribute>
+  </Control>
+  <Mode Name="19 DMX" Channels="19" Id="118c3a45-29a0-4305-93dc-a1d5bf46d2f1">
+    <Import PearlRef="" DiamondRef="" WysiwygRef="" />
+    <Physical>
+      <Bulb Type="" Lumens="" ColourTemp="" />
+      <Lens Name="" Degrees="" />
+      <Weight Kg="" />
+      <Size Height="" Width="" Depth="" />
+      <Focus Type="Head" PanMax="540" TiltMax="270" PanMaxSpeed="0" TiltMaxSpeed="0" />
+    </Physical>
+    <AtlaBase ModeID="0c5bc52e-073a-4b32-8486-9af12b801cb1" />
+    <Include>
+      <Attribute ID="Pan" ChannelOffset="1,2" Wheel="2" />
+      <Attribute ID="Tilt" ChannelOffset="3,4" Wheel="3" />
+      <Attribute ID="PT_Speed" ChannelOffset="5" Wheel="25" />
+      <Attribute ID="Shutter" ChannelOffset="6" Wheel="5" />
+      <Attribute ID="Dimmer" ChannelOffset="7" Wheel="1" />
+      <Attribute ID="Colour1Func" Wheel="7" />
+      <Attribute ID="Colour1" ChannelOffset="8" Wheel="8" />
+      <Attribute ID="Gobo1Func" Wheel="13" />
+      <Attribute ID="Gobo1" ChannelOffset="9" Wheel="14" />
+      <Attribute ID="Gobo2Func" Wheel="16" />
+      <Attribute ID="Gobo2" ChannelOffset="10" Wheel="17" />
+      <Attribute ID="Gobo2Rot" ChannelOffset="11" Wheel="18" />
+      <Attribute ID="Focus" ChannelOffset="12" Wheel="20" />
+      <Attribute ID="Zoom" ChannelOffset="13" Wheel="19" />
+      <Attribute ID="Prism" ChannelOffset="14" Wheel="23" />
+      <Attribute ID="Prism_Rot" ChannelOffset="15" Wheel="24" />
+      <Attribute ID="Frost" ChannelOffset="16" Wheel="21" />
+      <Attribute ID="Zoom_Macro" ChannelOffset="17" Wheel="52" />
+      <Attribute ID="P/T_Macro" ChannelOffset="18" Wheel="53" />
+      <Attribute ID="Control" ChannelOffset="19" Wheel="28" />
+    </Include>
+  </Mode>
+  <Mode Name="16 DMX" Channels="16" Id="7279aee2-3bee-45f1-9e3a-a42edb56bd2b">
+    <Import PearlRef="" DiamondRef="" WysiwygRef="" />
+    <Physical>
+      <Bulb Type="" Lumens="" ColourTemp="" />
+      <Lens Name="" Degrees="" />
+      <Weight Kg="" />
+      <Size Height="" Width="" Depth="" />
+      <Focus Type="Head" PanMax="540" TiltMax="270" PanMaxSpeed="0" TiltMaxSpeed="0" />
+    </Physical>
+    <Include>
+      <Attribute ID="Pan" ChannelOffset="1" Wheel="2" />
+      <Attribute ID="Tilt" ChannelOffset="2" Wheel="3" />
+      <Attribute ID="Shutter" ChannelOffset="3" Wheel="5" />
+      <Attribute ID="Dimmer" ChannelOffset="4" Wheel="1" />
+      <Attribute ID="Colour1Func" Wheel="7" />
+      <Attribute ID="Colour1" ChannelOffset="5" Wheel="8" />
+      <Attribute ID="Gobo1Func" Wheel="13" />
+      <Attribute ID="Gobo1" ChannelOffset="6" Wheel="14" />
+      <Attribute ID="Gobo2Func" Wheel="16" />
+      <Attribute ID="Gobo2" ChannelOffset="7" Wheel="17" />
+      <Attribute ID="Gobo2Rot" ChannelOffset="8" Wheel="18" />
+      <Attribute ID="Focus" ChannelOffset="9" Wheel="20" />
+      <Attribute ID="Zoom" ChannelOffset="10" Wheel="19" />
+      <Attribute ID="Prism" ChannelOffset="11" Wheel="23" />
+      <Attribute ID="Prism_Rot" ChannelOffset="12" Wheel="24" />
+      <Attribute ID="Frost" ChannelOffset="13" Wheel="21" />
+      <Attribute ID="Zoom_Macro" ChannelOffset="14" Wheel="52" />
+      <Attribute ID="P/T_Macro" ChannelOffset="15" Wheel="53" />
+      <Attribute ID="Control" ChannelOffset="16" Wheel="28" />
+    </Include>
+  </Mode>
+  <Macro>
+    <Macro Name="Reset">
+      <Set Channel="Control:2" Delay="7000" />
+      <Set Channel="Control:1:100" Delay="0" />
+    </Macro>
+  </Macro>
+  <Palettes>
+    <Group Name="Colour">
+      <Palette ID="1" Name="Open" Number="1" Page="1" SetControl="Colour1:1,Colour1Func:1" />
+      <Palette ID="2" Name="Red" Number="2" Page="1" SetControl="Colour1:2,Colour1Func:1" />
+      <Palette ID="3" Name="Orange" Number="3" Page="1" SetControl="Colour1:8,Colour1Func:1" />
+      <Palette ID="4" Name="Yellow" Number="4" Page="1" SetControl="Colour1:3,Colour1Func:1" />
+      <Palette ID="5" Name="Yellowish Green" Number="0" Page="1" SetControl="Colour1:9,Colour1Func:1" />
+      <Palette ID="6" Name="Green" Number="5" Page="1" SetControl="Colour1:5,Colour1Func:1" />
+      <Palette ID="7" Name="Green" Number="0" Page="1" SetControl="Colour1:5,Colour1Func:1" />
+      <Palette ID="8" Name="Light Blue" Number="6" Page="1" SetControl="Colour1:7,Colour1Func:1" />
+      <Palette ID="9" Name="Light Blue" Number="0" Page="1" SetControl="Colour1:7,Colour1Func:1" />
+      <Palette ID="10" Name="Blue" Number="7" Page="1" SetControl="Colour1:4,Colour1Func:1" />
+      <Palette ID="11" Name="Blue" Number="9" Page="1" SetControl="Colour1:4,Colour1Func:1" />
+      <Palette ID="12" Name="Pink" Number="10" Page="1" SetControl="Colour1:10,Colour1Func:1" />
+      <Palette ID="13" Name="Plum Red" Number="0" Page="1" SetControl="Colour1:6,Colour1Func:1" />
+      <Palette ID="14" Name="Light Blue" Number="8" Page="1" SetControl="Colour1:7,Colour1Func:1" />
+      <Palette ID="15" Name="Blue" Number="0" Page="1" SetControl="Colour1:4,Colour1Func:1" />
+    </Group>
+    <Group Name="Gobo">
+      <Palette ID="1" Name="Open" Number="11" Page="1" SetControl="Gobo1:1,Gobo1Func:1,Gobo2:1,Gobo2Func:2" />
+      <Palette ID="2" Name="Gobo 1" Number="12" Page="1" SetControl="Gobo1:2,Gobo1Func:1,Gobo2:1,Gobo2Func:2" />
+      <Palette ID="3" Name="Gobo 2" Number="13" Page="1" SetControl="Gobo1:3,Gobo1Func:1,Gobo2:1,Gobo2Func:2" />
+      <Palette ID="4" Name="Gobo 3" Number="14" Page="1" SetControl="Gobo1:4,Gobo1Func:1,Gobo2:1,Gobo2Func:2" />
+      <Palette ID="5" Name="Gobo 4" Number="15" Page="1" SetControl="Gobo1:5,Gobo1Func:1,Gobo2:1,Gobo2Func:2" />
+      <Palette ID="6" Name="Gobo 5" Number="16" Page="1" SetControl="Gobo1:6,Gobo1Func:1,Gobo2:1,Gobo2Func:2" />
+      <Palette ID="7" Name="Gobo 1" Number="17" Page="1" SetControl="Gobo2:2,Gobo2Func:2,Gobo1:1,Gobo1Func:1" />
+      <Palette ID="8" Name="Gobo 2" Number="18" Page="1" SetControl="Gobo2:3,Gobo2Func:2,Gobo1:1,Gobo1Func:1" />
+      <Palette ID="9" Name="Gobo 3" Number="19" Page="1" SetControl="Gobo2:4,Gobo2Func:2,Gobo1:1,Gobo1Func:1" />
+      <Palette ID="10" Name="Gobo 4" Number="20" Page="1" SetControl="Gobo2:5,Gobo2Func:2,Gobo1:1,Gobo1Func:1" />
+      <Palette ID="11" Name="Gobo 5" Number="0" Page="1" SetControl="Gobo2:6,Gobo2Func:2,Gobo1:1,Gobo1Func:1" />
+      <Palette ID="12" Name="Gobo 6" Number="0" Page="1" SetControl="Gobo2:7,Gobo2Func:2,Gobo1:1,Gobo1Func:1" />
+      <Palette ID="13" Name="Gobo 7" Number="0" Page="1" SetControl="Gobo2:8,Gobo2Func:2,Gobo1:1,Gobo1Func:1" />
+    </Group>
+    <Group Name="Position">
+      <Palette ID="1" Name="Middle" Legend="Middle" Number="21" Page="1" SetControl="Pan:1:50,Tilt:1:50" />
+      <Palette ID="2" Name="Left" Legend="Left" Number="22" Page="1" SetControl="Pan:1:31,Tilt:1:50" />
+      <Palette ID="3" Name="Right" Legend="Right" Number="23" Page="1" SetControl="Pan:1:69,Tilt:1:50" />
+      <Palette ID="4" Name="Top" Legend="Top" Number="24" Page="1" SetControl="Pan:1:50,Tilt:1:31" />
+      <Palette ID="5" Name="Bottom" Legend="Bottom" Number="25" Page="1" SetControl="Pan:1:50,Tilt:1:69" />
+      <Palette ID="6" Name="TLeft" Legend="TLeft" Number="26" Page="1" SetControl="Pan:1:31,Tilt:1:31" />
+      <Palette ID="7" Name="TRight" Legend="TRight" Number="27" Page="1" SetControl="Pan:1:69,Tilt:1:69" />
+      <Palette ID="8" Name="BLeft" Legend="BLeft" Number="28" Page="1" SetControl="Pan:1:31,Tilt:1:69" />
+      <Palette ID="9" Name="BRight" Legend="BRight" Number="29" Page="1" SetControl="Pan:1:69,Tilt:1:31" />
+    </Group>
+    <Group Name="Shutter">
+      <Palette ID="1" Name="Open" Number="31" Page="1" SetControl="Shutter:2" />
+      <Palette ID="2" Name="Slow Strobe" Legend="Slow Strb" Number="32" Page="1" SetControl="Shutter:3:50" />
+      <Palette ID="3" Name="Fast Strobe" Legend="Fast Strb" Number="33" Page="1" SetControl="Shutter:3:100" />
+      <Palette ID="4" Name="Slow Random Strobe" Legend="Slow R Stb" Number="34" Page="1" SetControl="Shutter:4:50" />
+      <Palette ID="5" Name="Fast Random Strobe" Legend="Fast R Stb" Number="35" Page="1" SetControl="Shutter:4:100" />
+      <Palette ID="8" Name="Closed" Number="38" Page="1" SetControl="Shutter:1" />
+    </Group>
+    <Group Name="Beam">
+      <Palette ID="1" Name="Zoom Small" Number="41" Page="1" SetControl="Zoom:1:0" />
+      <Palette ID="2" Name="Zoom Medium" Legend="Zoom Med" Number="42" Page="1" SetControl="Zoom:1:50" />
+      <Palette ID="3" Name="Zoom Large" Number="43" Page="1" SetControl="Zoom:1:100" />
+      <Palette ID="7" Name="Frost Off" Number="47" Page="1" SetControl="Frost:1" />
+      <Palette ID="7" Name="Frost Full" Number="47" Page="1" SetControl="Frost:2" />
+    </Group>
+  </Palettes>
+  <swatchLibrary>
+    <Swatch id="ffa71ff5-3fee-4205-b0f9-423218464e9a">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</Swatch>
+  </swatchLibrary>
+</Fixture>

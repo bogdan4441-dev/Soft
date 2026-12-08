@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fixtureir.dev/schema/console-source-registry.v1.schema.json",
+  "title": "B-LumaForge Console Source Registry v1",
+  "type": "object",
+  "required": ["$schemaVersion", "registryId", "description", "trustPolicy", "sources", "adapterPolicy", "ragPolicy"],
+  "additionalProperties": false,
+  "properties": {
+    "$schemaVersion": { "const": "1.0" },
+    "registryId": { "const": "blumaforge-console-source-registry" },
+    "description": { "type": "string", "minLength": 1 },
+    "trustPolicy": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+    },
+    "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+    "adapterPolicy": { "$ref": "#/$defs/adapterPolicy" },
+    "ragPolicy": { "$ref": "#/$defs/ragPolicy" }
+  },
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "extension": { "type": "string", "pattern": "^\\.[A-Za-z0-9]+$" },
+    "artifact": {
+      "type": "object",
+      "required": ["kind", "format"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "$ref": "#/$defs/nonEmptyString" },
+        "format": { "$ref": "#/$defs/nonEmptyString" },
+        "extension": { "oneOf": [{ "$ref": "#/$defs/extension" }, { "type": "null" }] },
+        "fileName": { "$ref": "#/$defs/nonEmptyString" },
+        "fileNamePattern": { "$ref": "#/$defs/nonEmptyString" },
+        "container": { "$ref": "#/$defs/nonEmptyString" },
+        "extensionVerification": { "const": "REQUIRED" }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["extension"], "properties": { "extension": { "type": "null" } } },
+          "then": {
+            "anyOf": [
+              { "required": ["fileName"] },
+              { "required": ["extensionVerification"] }
+            ]
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": ["sourceId", "vendor", "platform", "title", "sourceType", "topic", "url", "trustTier", "ragCollections"],
+      "additionalProperties": false,
+      "properties": {
+        "sourceId": { "$ref": "#/$defs/identifier" },
+        "vendor": { "$ref": "#/$defs/nonEmptyString" },
+        "platform": { "$ref": "#/$defs/nonEmptyString" },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "sourceType": { "enum": ["OFFICIAL_SPECIFICATION", "OFFICIAL_DOCUMENTATION", "OFFICIAL_LIBRARY", "OFFICIAL_FIXTURE_FINDER", "COMMUNITY_FIXTURE_FINDER"] },
+        "topic": { "enum": ["FIXTURE_SCHEMA", "FIXTURE_CREATION", "FIXTURE_EXPORT", "FIXTURE_IMPORT", "FIXTURE_MODEL", "FIXTURE_LIBRARY", "FIXTURE_FILES", "PATCH_EXCHANGE", "SHOW_DATA_IMPORT", "FIXTURE_DISCOVERY"] },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "trustTier": { "enum": ["AUTHORITATIVE", "VERIFIED_OFFICIAL_LIBRARY", "COMMUNITY", "UNKNOWN"] },
+        "ragCollections": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/nonEmptyString" } },
+        "supportedArtifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" } },
+        "capabilities": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/nonEmptyString" } },
+        "notes": { "type": "array", "items": { "$ref": "#/$defs/nonEmptyString" } },
+        "knownLimitations": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/nonEmptyString" } }
+      }
+    },
+    "adapterPolicy": {
+      "type": "object",
+      "required": ["extensionOnlyDetectionAllowed", "requireContentSignatureForAmbiguousFormats", "ambiguousExtensions", "detectors", "unknownFormatAction"],
+      "additionalProperties": false,
+      "properties": {
+        "extensionOnlyDetectionAllowed": { "const": false },
+        "requireContentSignatureForAmbiguousFormats": { "const": true },
+        "ambiguousExtensions": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/extension" } },
+        "detectors": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["MIME_TYPE", "FILE_SIGNATURE", "ROOT_ELEMENT", "XML_NAMESPACE", "ARCHIVE_CONTENTS", "STRUCTURE_SIGNATURE"] } },
+        "unknownFormatAction": { "const": "QUARANTINE" }
+      }
+    },
+    "ragPolicy": {
+      "type": "object",
+      "required": ["preferAuthoritativeSources", "allowCommunityFallback", "communityClaimsRequireIndependentVerification", "consoleExpertMustPreferMatchingPlatformSources", "crossPlatformEvidenceAllowedForSemanticComparison"],
+      "additionalProperties": false,
+      "properties": {
+        "preferAuthoritativeSources": { "type": "boolean" },
+        "allowCommunityFallback": { "type": "boolean" },
+        "communityClaimsRequireIndependentVerification": { "type": "boolean" },
+        "consoleExpertMustPreferMatchingPlatformSources": { "type": "boolean" },
+        "crossPlatformEvidenceAllowedForSemanticComparison": { "type": "boolean" }
+      }
+    }
+  }
+}
